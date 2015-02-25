@@ -1,0 +1,1 @@
+unittest is a fine testing module that comes with Python.  Trial is based off of unittest, which is convenient because the tests look largely the same, being based largely on the class unittest.TestCase.
