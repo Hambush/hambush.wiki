@@ -84,7 +84,7 @@ and in windows shell:
 
 ## Install GPIB support
 
-* Install NI VISA drivers from http://joule.ni.com/nidu/cds/view/p/id/2914/lang/en
+* Install NI VISA and NI 488.2 drivers from http://www.ni.com/downloads/ni-drivers/
 * Install pyvisa from http://sourceforge.net/projects/pyvisa/. May need to run installation as an administrator 
 
 ### Opal Kelly (if necessary)
