@@ -44,7 +44,7 @@ Printing the connection object should give the list of running LabRAD servers.
 
 ### Additional Tips
 
-* Ipython shell provides tab completion for LabRAD servers and server settings. On Windows [pyreadline](https://pypi.python.org/pypi/pyreadline/2.0) package is required.
+* Ipython shell provides tab completion for LabRAD servers and server settings. On Windows [pyreadline](https://pypi.python.org/pypi/pyreadline/2.0) package is required. Easiest to use pip or easy_install.
 
 ##Environmental Variables
 
