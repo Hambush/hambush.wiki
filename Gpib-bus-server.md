@@ -34,6 +34,22 @@ Referring to the code in gpib_server.py, which can be found in Martinis Server.
 
 ### Initialization
 
+```python
+class GPIBBusServer(LabradServer):
+    """Provides direct access to GPIB-enabled devices."""
+    name = '%LABRADNODE% GPIB Bus'
+
+    refreshInterval = 10
+    defaultTimeout = 1.0 * units.s
+
+    def initServer(self):
+        self.devices = {}
+        # start refreshing only after we have started serving
+        # this ensures that we are added to the list of available
+        # servers before we start sending messages
+        callLater(0.1, self.startRefreshing)
+```
+
 1. When the GPIB Bus Server initializes, it defines the attribute **self.devices** to be an empty dictionary.
 2. Then it calls the Twisted function **callLater(0.1 self.startRefreshing)** which, I assume, calls the method **.startRefreshing** after 0.1 seconds.  The **.startRefreshing** method simply calls another method, **self.refreshDevices()**.
 3. The **.refreshDevices** method connects to pyvisa's resource manager (**visa.ResourceManager()**) by creating an instance.
