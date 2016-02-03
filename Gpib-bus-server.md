@@ -10,7 +10,7 @@ This server uses the visa library to provide access to the connected gpib device
 
 # Methods
 
-## Class Functions
+### Class Functions
 * initServer
 * startRefreshing
 * refreshDevices
@@ -18,7 +18,7 @@ This server uses the visa library to provide access to the connected gpib device
 * initContext
 * getDevice
 
-## LabRAD Functions
+### LabRAD Functions
 * stopServer
 * address
 * timeout
