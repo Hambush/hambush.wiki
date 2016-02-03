@@ -110,4 +110,19 @@ All of the other LabRAD server functions seem to communicate with the device usi
             raise Exception('Could not find device ' + c['addr'])
         instr = self.devices[c['addr']]
         return instr 
+
+    @setting(4, n_bytes='w', returns='s')
+    def read(self, c, n_bytes=None):
+        time.sleep(0.1)
+        """Read from the GPIB bus.
+
+        If specified, reads only the given number of bytes.
+        Otherwise, reads until the device stops sending.
+        """
+        instr = self.getDevice(c)
+        if n_bytes is None:
+            ans = instr.read_raw()
+        else:
+            ans = instr.read_raw(n_bytes)
+        return str(ans).strip()
 ```
