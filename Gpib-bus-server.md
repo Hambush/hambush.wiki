@@ -37,6 +37,43 @@ Referring to the code in gpib_server.py, which can be found in Martinis Server.
 1. When the GPIB Bus Server initializes, it defines the attribute **self.devices** to be an empty dictionary.
 2. Then it calls the Twisted function **callLater(0.1 self.startRefreshing)** which, I assume, calls the method **.startRefreshing** after 0.1 seconds.  The **.startRefreshing** method simply calls another method, **self.refreshDevices()**.
 
+```python
+    def refreshDevices(self):
+        """Refresh the list of known devices on this bus.
+
+        Currently supported are GPIB devices and GPIB over USB.
+        """
+        try:
+            rm = visa.ResourceManager()
+            addresses = [str(x) for x in rm.list_resources()]
+            additions = set(addresses) - set(self.devices.keys())
+            deletions = set(self.devices.keys()) - set(addresses)
+            for addr in additions:
+                try:
+                    if addr.startswith('GPIB'):
+                        instName = addr
+                    elif addr.startswith('TCPIP'):
+                        instName = addr
+                    elif addr.startswith('USB'):
+                        instName = addr #+ '::INSTR'
+                    else:
+                        continue
+                    instr = rm.get_instrument(instName)
+                    instr.write_termination = ''
+                    instr.clear()
+                    if addr.endswith('SOCKET'):
+                        instr.write_termination = '\n'
+                    self.devices[addr] = instr
+                    self.sendDeviceMessage('GPIB Device Connect', addr)
+                except Exception, e:
+                    print 'Failed to add ' + addr + ':' + str(e)
+            for addr in deletions:
+                del self.devices[addr]
+                self.sendDeviceMessage('GPIB Device Disconnect', addr)
+        except Exception, e:
+            print 'Problem while refreshing devices:', str(e)
+```
+
 3. The **.refreshDevices** method connects to pyvisa's resource manager (**visa.ResourceManager()**) by creating an instance.
 4. The method then defines a list called **addresses** which is an array of numbers from 0 to N-1, where N-1 is the number of devices detected by pyvisa.
 5. The method also then creates variables called **additions** and **deletions** as set() objects, which I presume represent the address indices for devices which have been connected and disconnected since the last refresh respectively.
