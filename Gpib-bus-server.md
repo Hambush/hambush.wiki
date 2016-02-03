@@ -28,7 +28,11 @@ This server uses the visa library to provide access to the connected gpib device
 * list_devices
 * refresh_devices
 
-# Initialization
+# Code Comments
+
+Referring to the code in gpib_server.py, which can be found in Martinis Server.
+
+### Initialization
 
 When the GPIB Bus Server initializes, it defines the attribute **self.devices** to be an empty dictionary.  Then it calls the Twisted function **callLater(0.1 self.startRefreshing)** which, I assume, calls the method **.startRefreshing** after 0.1 seconds.  The **.startRefreshing** method simply calls another method, **self.refreshDevices()**.
 
@@ -42,6 +46,8 @@ Having gone through this, I believe that the **additions** and **deletions** are
 
 Apart from the initialization process, there is another method in the GPIB Bus Server called **.initContext**.  All it does is it assigns **c['timeout']** the value **self.defaultTimeout**, which is an attribute defined in the class definition.  **.initContext** does not get called anywhere in the server.
 
-# Post-initialization
+### Post-initialization
 
 The dictionary, **c**, itself gets called and modified numerous times in the code.  Dictionary entries include 'addr' and 'timeout'.  When the user calls the LabRAD server function **address**, the function changes the 'addr' entry of **c** to be equal to whatever the user puts in.
+
+All of the other LabRAD server functions seem to communicate with the device using the **.getDevice(c)** method followed by a **.write(data)**, **.read()**, etc.  The **.getDevice(c)** method returns an instance of **self.devices[c['addr']]**.  This must mean that the dictionary **self.devices** contain interface ID's as keys and objects with callable functions as the actual dictionary elements.  After a little bit of research, these objects are probably pyvisa Instrument objects.  The method **.read_raw()** in the code is a hint.
