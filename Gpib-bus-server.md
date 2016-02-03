@@ -34,15 +34,19 @@ Referring to the code in gpib_server.py, which can be found in Martinis Server.
 
 ### Initialization
 
-When the GPIB Bus Server initializes, it defines the attribute **self.devices** to be an empty dictionary.  Then it calls the Twisted function **callLater(0.1 self.startRefreshing)** which, I assume, calls the method **.startRefreshing** after 0.1 seconds.  The **.startRefreshing** method simply calls another method, **self.refreshDevices()**.
+1. When the GPIB Bus Server initializes, it defines the attribute **self.devices** to be an empty dictionary.
+2. Then it calls the Twisted function **callLater(0.1 self.startRefreshing)** which, I assume, calls the method **.startRefreshing** after 0.1 seconds.  The **.startRefreshing** method simply calls another method, **self.refreshDevices()**.
 
-The **.refreshDevices** method connects to pyvisa's resource manager (**visa.ResourceManager()**) by creating an instance.  The method then defines a list called **addresses** which is an array of numbers from 0 to N-1, where N-1 is the number of devices detected by pyvisa.  The method also then creates variables called **additions** and **deletions** as set() objects, which I presume represent the address indices for devices which have been connected and disconnected since the last refresh respectively.
+3. The **.refreshDevices** method connects to pyvisa's resource manager (**visa.ResourceManager()**) by creating an instance.
+4. The method then defines a list called **addresses** which is an array of numbers from 0 to N-1, where N-1 is the number of devices detected by pyvisa.
+5. The method also then creates variables called **additions** and **deletions** as set() objects, which I presume represent the address indices for devices which have been connected and disconnected since the last refresh respectively.
+6. This method begins a for loop in **additions**, searching the set for the strings 'GPIB', 'TCPIP', and 'USB".
+7. If it finds one such string, it remembers the value, **addr**, and later assigns a variable **instr** to the pyvisa method **.get_instruments(addr)** with the value as the argument.
+8. The method then assigns the value of **instr** to the element of **self.devices** with key **addr**.
 
-This method begins a for loop in **additions**, searching the set for the strings 'GPIB', 'TCPIP', and 'USB".  If it finds one such string, it remembers the value, **addr**, and later assigns a variable **instr** to the pyvisa method **.get_instruments(addr)** with the value as the argument.  The method then assigns the value of **instr** to the element of **self.devices** with key **addr**.
+9. After cycling through **additions**, the method cycles through **deletions** and removes entries of self.devices whose entries carry the elements of the **deletions** set.
 
-After cycling through **additions**, the method cycles through **deletions** and removes entries of self.devices whose entries carry the elements of the **deletions** set.
-
-Having gone through this, I believe that the **additions** and **deletions** are keys to be added or removed from the **self.devices** dictionary.  This is because the LabRAD server function **list_devices** defined in the GPIB Bus Server simply returns the value **self.devices.keys()**.  This implies that the keys in self.devices are the names and ID on the interfaces connected to the devices themselves, i.e. 'GPIB0'.
+Having gone through examining the code, I believe that the **additions** and **deletions** are keys to be added or removed from the **self.devices** dictionary.  This is because the LabRAD server function **list_devices** defined in the GPIB Bus Server simply returns the value **self.devices.keys()**.  This implies that the keys in self.devices are the names and ID on the interfaces connected to the devices themselves, i.e. 'GPIB0'.
 
 Apart from the initialization process, there is another method in the GPIB Bus Server called **.initContext**.  All it does is it assigns **c['timeout']** the value **self.defaultTimeout**, which is an attribute defined in the class definition.  **.initContext** does not get called anywhere in the server.
 
