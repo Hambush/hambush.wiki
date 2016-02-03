@@ -5,12 +5,12 @@ This server uses the visa library to provide access to the connected gpib device
 # Methods
 
 Class Functions
-initServer
-startRefreshing
-refreshDevices
-sendDeviceMessage
-initContext
-getDevice
+* initServer
+* startRefreshing
+* refreshDevices
+* sendDeviceMessage
+* initContext
+* getDevice
 
 LabRAD Functions
 * stopServer
