@@ -37,6 +37,12 @@ Then make a new virtual env
 
     python setup.py install
 
+## Install matplotlib dependencies
+
+    sudo apt-get install libpng12-dev 
+    
+    sudo apt-get install freetype*
+
 ## Install matplotlib
 
     sudo apt-get install python-matplotlib
