@@ -73,6 +73,27 @@ to state:
 ### miscellaneous pip packages 
     pip install bitarray ipython psutil treedict
 
+### PyQt 
+
+PyQt is needed for development and execution of graphical applications. To install, one needs to first build SIP. Download SIP ``4.14.7`` (at the time of writing this) from <http://www.riverbankcomputing.com/software/sip/download>. 
+
+To install SIP:
+```bash
+sudo apt-get install g++ byacc flex
+workon labrad
+python configure.py
+make
+sudo make install
+```
+Download the latest PyQt version (4.10.2 at the time of writing this) from <http://www.riverbankcomputing.co.uk/software/pyqt/download>
+
+To install PyQt:
+```bash
+sudo apt-get install python-qt4
+```
+
+If you are using a virtual environment (you have followed this tutorial) you need to copy the PyQt4 folder from the site-packages of the main python to the virtual environment python site-packages
+
 #Deprecated instructions, venture down this path ONLY if the above has failed
 
 
