@@ -46,7 +46,7 @@ Then make a new virtual env
 
 
 
-
+#####Deprecated instructions, venture down this path ONLY if the above has failed
 
 
 
