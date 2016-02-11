@@ -27,7 +27,10 @@ Then make a new virtual env
  
     pip install pylabrad
 
-## Install security for pyOpenSSL
+## Install security for pyOpenSSL### pyserial
+    pip install pyserial
+### miscellaneous pip packages 
+    pip install bitarray ipython psutil treedict
   
     download service_identity-14.0.0.tar.gz
 
@@ -63,6 +66,12 @@ to state:
 ### scipy
     sudo apt-get install libatlas-base-dev gfortran
     pip install scipy
+
+### pyserial
+    pip install pyserial
+
+### miscellaneous pip packages 
+    pip install bitarray ipython psutil treedict
 
 #Deprecated instructions, venture down this path ONLY if the above has failed
 
