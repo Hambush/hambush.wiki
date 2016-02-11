@@ -37,7 +37,7 @@ Then make a new virtual env
 
     python setup.py install
 
-
+## Install matplotlib
 
 #Deprecated instructions, venture down this path ONLY if the above has failed
 
