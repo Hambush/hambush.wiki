@@ -47,6 +47,23 @@ Then make a new virtual env
 
     sudo apt-get install python-matplotlib
 
+#### configure to use Qt4 backend
+
+Edit configuration file found with
+
+    workon labrad
+    python
+    import matplotlib
+    print matplotlib.matplotlib_fname()
+
+to state:
+
+    backend      : Qt4Agg
+
+### scipy
+    sudo apt-get install libatlas-base-dev gfortran
+    pip install scipy
+
 #Deprecated instructions, venture down this path ONLY if the above has failed
 
 
