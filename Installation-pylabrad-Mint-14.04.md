@@ -39,6 +39,8 @@ Then make a new virtual env
 
 ## Install matplotlib
 
+    sudo apt-get install python-matplotlib
+
 #Deprecated instructions, venture down this path ONLY if the above has failed
 
 
