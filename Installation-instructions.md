@@ -4,7 +4,7 @@ The latest version of the LabRAD Manager is included in this repository in the N
 
 ![Manager Settings](https://raw.githubusercontent.com/wiki/LabRAD/LabRAD/manager_settings.png)
 
-The ``port`` number should be left as default. Check ``auto-run`` to start the Manager immediately upon launch. The ``password`` will be required to make a connection to the Manager. LabRAD is expected to run on a secure local network, so the password mostly servers to prevent unintended connections. The registry specifies the location for the directory database. All of the configuration settings may be edited at a later time by clicking the ``edit configuration`` button.
+The ``port`` number should be left as default. Check ``auto-run`` to start the Manager immediately upon launch. The ``password`` will be required to make a connection to the Manager. LabRAD is expected to run on a secure local network, so the password mostly serves to prevent unintended connections. The registry specifies the location for the directory database. All of the configuration settings may be edited at a later time by clicking the ``edit configuration`` button.
 
 ![Manager Running](https://raw.githubusercontent.com/wiki/LabRAD/LabRAD/manager_running.png)
 
